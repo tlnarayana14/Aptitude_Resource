@@ -1,6 +1,4 @@
-package Previously_Asked_Coding_Question;
-
-import java.util.Scanner;
+import java.util.*;
 
 /*
  * Given a string S(input consisting) of ‘*’ and ‘#’. The length of the string is variable. The task is

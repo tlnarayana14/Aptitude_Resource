@@ -1,5 +1,3 @@
-package Previously_Asked_Coding_Question;
-
 /*
  * An automobile company manufactures both a two wheeler (TW) and a four wheeler (FW). A
 company manager wants to make the production of both types of vehicle according to the
@@ -10,10 +8,14 @@ The task is to find how many two-wheelers as well as four-wheelers need to manuf
 per the given data.
 
  */
-public class prev6 {
-    public static void main(String[] args) {
-        int v = 200;
-        int w = 540;
+import java.util.*;
+class Main
+{
+    public static void main(String[] args) 
+    {
+	Scanner sc = new Scanner(System.in);
+        int v = sc.nextInt();
+        int w = sc.nextInt();
         int x = (4 * v - w) / 2;
         int y = (w - 2 * v) / 2;
         System.out.println(x + " " + y);

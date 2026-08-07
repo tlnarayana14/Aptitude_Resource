@@ -1,0 +1,40 @@
+import java.util.*;
+class Main
+{
+    public static void main(String[] ar)
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        List<String> L = Mthd(n,n);
+        int i = 1;
+        for(String d:L)
+        {
+            System.out.print(d+" ");
+            if(i==5)
+            {
+                System.out.println();
+                i=0;
+            }
+            i++;
+        }
+    }
+    private static List<String> Mthd(int n,int tot)
+    {
+        if(n==0)return Arrays.asList("");
+        if(n==1)
+        {
+            return Arrays.asList("0","1","8");
+        }
+        List<String> B = Mthd(n-2,tot);
+        List<String> C = new ArrayList<>();
+        for(String h:B)
+        {
+            if(n!=tot)C.add("0"+h+"0");
+            C.add("1"+h+"1");
+            C.add("6"+h+"9");
+            C.add("8"+h+"8");
+            C.add("9"+h+"6");
+        }
+        return C;
+    }
+}

@@ -1,0 +1,93 @@
+import java.util.*;
+class Main{
+    public static void main(String[] ar)
+    {
+        Scanner sc = new Scanner(System.in);
+        int v = sc.nextInt();//no of vertices
+        int e = sc.nextInt();//no of edges 
+        List<List<Integer>> l = new ArrayList<>();
+        for(int i=0;i<v;i++) l.add(new ArrayList<>());
+        for(int i=0;i<e;i++){
+            int s = sc.nextInt();//edge starting vertex 
+            int d = sc.nextInt();//edge ending vertex 
+            l.get(s).add(d);
+            l.get(d).add(s);
+        }
+        boolean[] vis = new boolean[v];
+        int sr =  sc.nextInt();//bfs or dfs starting vertex
+        System.out.println("BFS : ");
+        bfs(sr,v,l,vis);
+        for(int i=0;i<v;i++)if(!vis[i])bfs(i,v,l,vis);
+        System.out.println();
+        Arrays.fill(vis,false);
+        System.out.println("DFS : ");
+        dfs(sr,v,l,vis);
+        for(int i=0;i<v;i++)if(!vis[i])dfs(i,v,l,vis);
+        System.out.println();
+        Arrays.fill(vis,false);
+        System.out.println("Another DFS : ");
+        Rdfs(sr,v,l,vis);
+        for(int i=0;i<v;i++)if(!vis[i])Rdfs(i,v,l,vis);
+    }
+    private static void bfs(int sr,int v,List<List<Integer>> l , boolean[] vis)
+    {
+        Queue<Integer> q = new LinkedList<>();
+        vis[sr] = true;
+        q.add(sr);
+        while(!q.isEmpty())
+        {
+            int cur = q.poll();
+            System.out.print(cur+" ");
+            for(int i:l.get(cur))
+            {
+                if(!vis[i])
+                {
+                    vis[i] = true;
+                    q.add(i);
+                }
+            }
+        }
+    }
+     private static void dfs(int sr,int v,List<List<Integer>> l , boolean[] vis)
+     {
+        Stack<Integer> st = new Stack<>();
+        vis[sr] = true;
+        st.add(sr);
+        while(!st.isEmpty())
+        {
+            int cur = st.pop();
+            System.out.print(cur+" ");
+            for(int i:l.get(cur))
+            {
+                if(!vis[i])
+                {
+                    vis[i] = true;
+                    st.add(i);
+                }
+            }
+        }
+    }
+    //reverse dfs 
+    private static void Rdfs(int sr,int v,List<List<Integer>> l , boolean[] vis)
+    {
+        Stack<Integer> st = new Stack<>();
+        vis[sr] = true;
+        st.add(sr);
+        while(!st.isEmpty())
+        {
+            int cur = st.pop();
+            System.out.print(cur+" ");
+            List<Integer> li = new ArrayList<>();
+            for(int i:l.get(cur))
+            {
+                if(!vis[i])
+                {
+                    vis[i] = true;
+                    li.add(i);
+                }
+            }
+            Collections.reverse(li);
+            for(int i:li) st.add(i);
+        }
+    }
+}

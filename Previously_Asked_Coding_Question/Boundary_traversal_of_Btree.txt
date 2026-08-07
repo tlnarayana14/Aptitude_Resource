@@ -1,0 +1,98 @@
+// Boundary traversal of a tree
+
+import java.util.*;
+class Main
+{
+    private static class Node
+    {
+        int a;
+        Node lf,rt;
+        Node(int a)
+        {
+            this.a=a;
+            lf=rt=null;
+        }
+    }
+    private static Node Ins(String Ip)
+    {
+        String[] inp = Ip.split("\\s+");
+        int n = inp.length;
+        if(n==0||inp[0].equals("N"))return null;
+        int i=1;
+        Queue<Node> q = new LinkedList<>();
+        Node root = new Node(Integer.parseInt(inp[0]));
+        q.add(root);
+        while(!q.isEmpty() && i<n)
+        {
+            Node cur = q.poll();
+            if(!inp[i].equals("N"))
+            {
+                cur.lf = new Node(Integer.parseInt(inp[i]));
+                q.offer(cur.lf);
+            }
+            i++;
+            if(i>=n)break;
+            if(!inp[i].equals("N"))
+            {
+                cur.rt = new Node(Integer.parseInt(inp[i]));
+                q.offer(cur.rt);
+            }
+            i++;
+        }
+        return root;
+    }
+    private static void BT(Node root)
+    {
+        List<Integer> ans = new ArrayList<>();
+        if(root==null)return;
+        ans.add(root.a);
+        Left(root.lf,ans);
+        Leaf(root.lf,ans);
+        Leaf(root.rt,ans);
+        Rght(root.rt,ans);
+        for(int y:ans)System.out.print(y+" ");
+        System.out.println();
+    }
+    private static boolean isLf(Node root)
+    {
+        return root.lf==null && root.rt==null;
+    }
+    private static void Left(Node root,List<Integer> P)
+    {
+        if(root==null || isLf(root))return;
+        P.add(root.a);
+        if(root.lf!=null)Left(root.lf,P);
+        else if(root.rt!=null)Left(root.rt,P);
+    }
+    private static void Leaf(Node root,List<Integer> P)
+    {
+        if(root==null)return;
+        if(isLf(root))
+        {
+            P.add(root.a);
+            return;
+        }
+        Leaf(root.lf,P);
+        Leaf(root.rt,P);
+    }
+    private static void Rght(Node root,List<Integer> P)
+    {
+        if(root==null || isLf(root))return;
+        if(root.rt!=null)Rght(root.rt,P);
+        else if(root.lf!=null)Rght(root.lf,P);
+        P.add(root.a);
+    }
+    public static void main(String[] k)
+    {
+        Scanner sc = new Scanner(System.in);
+        String a = sc.nextLine();
+        Node root = Ins(a);
+        if(root==null)
+        {
+            System.out.println("No tree");
+            return;
+        }
+        System.out.println("Boundary traversal : ");
+        BT(root);
+    }
+}
